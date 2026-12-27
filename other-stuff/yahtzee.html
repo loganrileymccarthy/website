@@ -125,58 +125,6 @@
             padding: 2px 4px;
         }
 
-        .dice-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background-color: #1e1e1e;
-            border: 1px solid #333;
-            padding: 15px 20px;
-            border-radius: 10px;
-            max-width: 600px;
-            margin: 20px auto;
-            flex-wrap: wrap;
-        }
-        
-        .die-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background-color: #2a2a2a;
-            color: #000;
-            border-radius: 8px;
-            padding: 8px;
-            width: 45px;
-        }
-        
-        .die-value {
-            font-size: 1.8rem;
-            font-weight: bold;
-            margin: 0 0 5px 0;
-            line-height: 1;
-        }
-
-        .roll-btn-compact {
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 10px 20px;
-            border-radius: 8px;
-            background-color: var(--color-3);
-            color: black;
-            border: none;
-            margin-left: 10px;
-            font-weight: bold;
-            transition: background-color 0.2s;
-        }
-        .roll-btn-compact:hover {
-            background-color: var(--color-3);
-            color: white;
-        }
-        .roll-btn-compact:active {
-            transform: translateY(2px);
-        }
-
         .setup-section {
             align-items: center;
             text-align: center;
@@ -211,93 +159,139 @@
             gap: 10px;
         }
 
+        .container-horizontal > .container-vertical {
+            flex: 2 1 0;
+            min-width: 0;
+        }
+
+        .container-horizontal > .page-section {
+            flex: 1 1 300px;
+            min-width: 260px;
+            max-width: 420px;
+        }
+
         .game-section {
             display: none;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 50px;
+            margin-bottom: 0;
             width: 100%;
+            height: 100%;
+            max-height: 100%;
+            min-height: 0;
+            overflow: hidden;
         }
 
         .table-wrapper {
-            padding: 20px;
-            overflow-x: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 12px;
+            overflow: hidden;
             width: 100%;
+            height: 100%;
+            min-height: 0;
+        }
+
+        #tableContainer {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            overflow: auto;
         }
 
         .main-score-table {
             border-collapse: collapse;
             background-color: #2a2a2a;
             color: #eee;
-            margin: 0 0;
-            font-size: 0.9rem;
+            margin: 0 auto;
+            width: 100%;
+            table-layout: fixed;
+            font-size: clamp(0.65rem, 1.55vh, 0.82rem);
             border: 1px solid #444;
         }
         .main-score-table th, .main-score-table td {
             border: 1px solid #444;
-            padding: 5px 5px;
+            padding: clamp(1px, 0.35vh, 3px) 3px;
             text-align: center;
+            line-height: 1.05;
+            vertical-align: middle;
         }
         .main-score-table th {
             background-color: #1e1e1e;
-            font-size: 0.95rem;
+            font-size: clamp(0.7rem, 1.75vh, 0.9rem);
             white-space: nowrap;
             color: #fff;
+            padding: clamp(2px, 0.5vh, 5px) 4px;
+        }
+        .main-score-table th:first-child {
+            width: 20%;
         }
         .main-score-table .category-name {
             text-align: left;
             font-weight: bold;
             background-color: #222;
             white-space: nowrap;
+            padding-left: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .number-input-wrapper {
+        .main-score-table .number-input-wrapper {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 2px;
+            gap: 1px;
         }
-        .spin-btn {
-            width: 22px;
-            height: 24px;
+        .main-score-table .spin-btn {
+            width: clamp(14px, 2.1vh, 18px);
+            height: clamp(18px, 2.5vh, 24px);
             background-color: #3a3a3a;
             color: #ccc;
             border: 1px solid #555;
             border-radius: 3px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: clamp(10px, 1.5vh, 13px);
             font-weight: bold;
             padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex: 0 0 auto;
+            line-height: 1;
         }
-        .spin-btn:hover {
+        .main-score-table .spin-btn:hover {
             background-color: #555;
             color: white;
         }
-        .score-input {
-            width: 45px;
+        .main-score-table .score-input {
+            width: clamp(30px, 4.4vh, 40px);
+            height: clamp(18px, 2.5vh, 24px);
             text-align: center;
-            font-size: 0.95rem;
-            padding: 4px;
+            font-size: inherit;
+            line-height: 1;
+            padding: 0 2px;
             border: 1px solid #555;
             border-radius: 3px;
             background-color: #1e1e1e;
             color: white;
+            box-sizing: border-box;
             -moz-appearance: textfield !important;
         }
-        
+
         /* Hide native spin buttons entirely */
-        .score-input::-webkit-inner-spin-button,
-        .score-input::-webkit-outer-spin-button {
+        .main-score-table .score-input::-webkit-inner-spin-button,
+        .main-score-table .score-input::-webkit-outer-spin-button {
             -webkit-appearance: none !important;
             display: none !important;
         }
-        .score-checkbox {
-            width: 20px;
-            height: 20px;
+        .main-score-table .score-checkbox {
+            width: clamp(11px, 1.65vh, 15px);
+            height: clamp(11px, 1.65vh, 15px);
+            padding: 0;
+            margin: 0 1px;
+            vertical-align: middle;
             cursor: pointer;
-            margin: 4px 0px;
+            accent-color: var(--color-3);
         }
         .main-score-table .total-row td {
             background-color: var(--color-1);
@@ -335,9 +329,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 0;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .game-meta, .game-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .game-title-edit, .game-date-edit {
@@ -351,22 +353,30 @@
         }
 
         .game-title-edit input {
-            font-size: 24px;
+            width: 180px;
+            max-width: 45vw;
+            font-size: clamp(1rem, 2.2vh, 1.3rem);
             font-weight: bold;
             background: #2a2a2a;
             border: 1px solid #444;
             color: white;
-            padding: 4px 6px;
+            padding: 3px 6px;
             border-radius: 4px;
         }
 
         .game-date-edit input {
-            font-size: 14px;
+            font-size: clamp(0.7rem, 1.8vh, 0.85rem);
             background: #2a2a2a;
             border: 1px solid #444;
             color: white;
-            padding: 4px 6px;
+            padding: 3px 6px;
             border-radius: 4px;
+        }
+
+        .game-actions .action-btn {
+            margin-top: 0;
+            padding: 6px 12px;
+            font-size: 0.95rem;
         }
         
         .game-date-edit input::-webkit-calendar-picker-indicator {
@@ -376,14 +386,89 @@
 
         .alert {
             display: none;
+            position: fixed;
+            bottom: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
             background-color: #4CAF50;
             color: white;
-            padding: 15px;
-            margin-top: 20px;
+            padding: 10px 20px;
+            margin: 0;
             border-radius: 5px;
             text-align: center;
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: bold;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-height: 620px) {
+            .table-wrapper {
+                padding: 6px 10px;
+                gap: 5px;
+            }
+            .main-score-table {
+                font-size: 0.62rem;
+            }
+            .main-score-table th, .main-score-table td {
+                padding: 0 2px;
+            }
+            .main-score-table th {
+                padding: 1px 3px;
+                font-size: 0.68rem;
+            }
+            .main-score-table .score-input {
+                width: 28px;
+                height: 16px;
+                padding: 0 1px;
+            }
+            .main-score-table .spin-btn {
+                width: 13px;
+                height: 16px;
+                font-size: 10px;
+            }
+            .main-score-table .score-checkbox {
+                width: 10px;
+                height: 10px;
+                margin: 0;
+            }
+            .game-actions .action-btn {
+                padding: 4px 10px;
+                font-size: 0.85rem;
+            }
+            .game-title-edit input {
+                font-size: 1rem;
+                padding: 2px 5px;
+            }
+            .game-date-edit input {
+                font-size: 0.7rem;
+                padding: 2px 5px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .main-score-table th, .main-score-table td {
+                padding-left: 1px;
+                padding-right: 1px;
+            }
+            .main-score-table th {
+                font-size: clamp(0.6rem, 1.6vh, 0.8rem);
+            }
+            .main-score-table .category-name {
+                padding-left: 4px;
+                font-size: 0.9em;
+            }
+            .main-score-table .score-input {
+                width: 25px;
+            }
+            .main-score-table .spin-btn {
+                width: 12px;
+            }
+            .main-score-table .score-checkbox {
+                width: 10px;
+                height: 10px;
+                margin: 0;
+            }
         }
     </style>
 </head>
@@ -417,7 +502,7 @@
                 <div class="page-section game-section" id="gameSection">
                     <div class="table-wrapper">
                         <div class="game-header">
-                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div class="game-meta">
                                 <div class="game-title-edit">
                                     <input type="text" id="activeGameIdDisplay" title="Edit Game ID">
                                 </div>
@@ -425,34 +510,13 @@
                                     <input type="datetime-local" id="gameDateInput" title="Edit Game Date">
                                 </div>
                             </div>
-                            <button class="action-btn secondary-btn" id="returnSetupBtn">Return to Setup</button>
-                        </div>
-                        <div class="dice-container">
-                            <div class="die-box">
-                                <p class="die-value" id="number1">-</p>
-                                <input type="checkbox" id="checkbox1" title="Hold">
+                            <div class="game-actions">
+                                <button class="action-btn" id="saveGameBtn">Save Game</button>
+                                <button class="action-btn secondary-btn" id="returnSetupBtn">Return to Setup</button>
                             </div>
-                            <div class="die-box">
-                                <p class="die-value" id="number2">-</p>
-                                <input type="checkbox" id="checkbox2" title="Hold">
-                            </div>
-                            <div class="die-box">
-                                <p class="die-value" id="number3">-</p>
-                                <input type="checkbox" id="checkbox3" title="Hold">
-                            </div>
-                            <div class="die-box">
-                                <p class="die-value" id="number4">-</p>
-                                <input type="checkbox" id="checkbox4" title="Hold">
-                            </div>
-                            <div class="die-box">
-                                <p class="die-value" id="number5">-</p>
-                                <input type="checkbox" id="checkbox5" title="Hold">
-                            </div>
-                            <button class="roll-btn-compact" id="rollBtn">🎲 Roll</button>
                         </div>
                         <div id="tableContainer"></div>
                         <div class="alert" id="saveAlert">Game Saved Successfully!</div>
-                        <button class="action-btn" id="saveGameBtn">Save Game</button>
                     </div>
                 </div>
             </div>
@@ -583,17 +647,6 @@
 
             // Call load history on page load
             loadHistory();
-
-
-            // Dice roll logic
-            document.getElementById('rollBtn').addEventListener('click', () => {
-                for(let i=1; i<=5; i++) {
-                    const cb = document.getElementById('checkbox'+i);
-                    if (!cb.checked) {
-                        document.getElementById('number'+i).innerText = Math.floor(Math.random() * 6) + 1;
-                    }
-                }
-            });
 
 
 

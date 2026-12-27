@@ -8,38 +8,221 @@
     <link rel="stylesheet" href="../css/styles.css">
     <!-- Phosphor icons for elegant minimalist icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Full-height page shell: header + flexible main + footer */
+        .wrapper-wide.demo-shell {
+            width: 100%;
+            max-width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100vh;
+            max-height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .demo-shell > my-header {
+            display: block;
+            flex: 0 0 80px;
+            min-height: 0;
+        }
+
+        .demo-shell > my-footer {
+            display: block;
+            flex: 0 0 50px;
+            min-height: 0;
+        }
+
+        /* main gets the remaining height; min-height: 0 lets children shrink */
+        .demo-shell > main {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+            max-height: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        /* Horizontal row that fills main's width and height */
+        .panel-deck {
+            display: flex;
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        /* Each panel shares the leftover width using its --panel-grow value */
+        .demo-panel {
+            display: flex;
+            flex-direction: column;
+            flex: var(--panel-grow, 1) 1 0%;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+            background-color: var(--bg-panel);
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: var(--text-main);
+        }
+
+        .panel-heading {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background-color: rgba(0, 0, 0, 0.25);
+            border-bottom: 1px solid #444;
+            font-size: 0.9rem;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .panel-size {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: normal;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .panel-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            padding: 14px;
+        }
+
+        .panel-body--table {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .panel-body--table .table-container {
+            flex: 1 1 auto;
+            min-height: 0;
+            max-height: none;
+            overflow: auto;
+        }
+
+        .panel-body textarea {
+            height: 90px;
+        }
+
+        .demo-heading {
+            margin: 0 0 12px;
+            font-size: 1.05rem;
+            color: #fff;
+        }
+
+        .demo-copy {
+            margin: 0 0 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .demo-code {
+            margin: 0 0 12px;
+            padding: 10px;
+            background-color: #111;
+            border: 1px solid #333;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            line-height: 1.45;
+            color: #b9e6d3;
+            white-space: pre-wrap;
+        }
+
+        /* Fixed-width handles between panels; drag them to resize neighbors */
+        .panel-resizer {
+            position: relative;
+            flex: 0 0 10px;
+            min-width: 10px;
+            cursor: col-resize;
+            touch-action: none;
+            user-select: none;
+            outline: none;
+        }
+
+        .panel-resizer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            border-radius: 1px;
+            background-color: #444;
+            transition: width 0.15s ease, background-color 0.15s ease;
+        }
+
+        .panel-resizer:hover::before,
+        .panel-resizer:focus-visible::before,
+        .panel-resizer.is-dragging::before {
+            width: 4px;
+            background-color: var(--color-3);
+        }
+
+        body.is-resizing,
+        body.is-resizing * {
+            cursor: col-resize !important;
+            user-select: none !important;
+        }
+    </style>
 </head>
 
 <body>
     <script type="module" src="../main.js"></script>
-    <div class="wrapper-wide">
+    <div class="wrapper-wide demo-shell">
     <my-header></my-header>
     <main>
-        <div class="container-horizontal">
-            <div class="page-section">
-                
-                <h1>H1</h1>
-                <h2>H2</h2>
-                <h3>H3</h3>
-                
-                <p>Paragraph</p>
+        <div class="panel-deck" id="panelDeck">
+            <section class="demo-panel" id="panelControls" style="--panel-grow: 3;">
+                <div class="panel-heading">
+                    <span>Controls</span>
+                    <span class="panel-size"></span>
+                </div>
+                <div class="panel-body">
+                    <h1>H1</h1>
+                    <h2>H2</h2>
+                    <h3>H3</h3>
 
-                <a href="https://www.google.com">Link</a>
+                    <p>Paragraph</p>
 
-                <button>Button</button>
+                    <a href="https://www.google.com">Link</a>
 
-                <input type="text">
-                <input type="number">
-                <input type="checkbox">
-                <select>
-                    <option>Option 1</option>
-                    <option>Option 2</option>
-                    <option>Option 3</option>
-                </select>
-                <textarea></textarea>
-            </div>
+                    <button>Button</button>
 
-            <div class="page-section">
+                    <input type="text">
+                    <input type="number">
+                    <input type="checkbox">
+                    <select>
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                        <option>Option 3</option>
+                    </select>
+                    <textarea></textarea>
+                </div>
+            </section>
+
+            <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Controls and Table panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+            <section class="demo-panel" id="panelTable" style="--panel-grow: 5;">
+                <div class="panel-heading">
+                    <span>Table</span>
+                    <span class="panel-size"></span>
+                </div>
+                <div class="panel-body panel-body--table">
                 <div class="table-container">
                 <table>
                     <thead>
@@ -178,20 +361,164 @@
                     </tbody>
                 </table>
                 </div>
-            </div>
-        </div>
+                </div>
+            </section>
 
-        <div class="container-vertical">
-            <div class="page-section">
-                Hello
-            </div>
-            <div class="page-section">
-                Hello
-            </div>
+            <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Table and Notes panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+            <section class="demo-panel" id="panelNotes" style="--panel-grow: 2;">
+                <div class="panel-heading">
+                    <span>Notes</span>
+                    <span class="panel-size"></span>
+                </div>
+                <div class="panel-body">
+                    <h3 class="demo-heading">How this layout works</h3>
+                    <p class="demo-copy">
+                        Drag either divider to resize the panels on each side. Double-click a divider to reset the widths. When a divider is focused, the left and right arrow keys also resize it.
+                    </p>
+                    <p class="demo-copy">
+                        The shell is one viewport tall, and <code>main</code> takes the remaining height after the header and footer. Both the page shell and panel row use <code>overflow: hidden</code>; only each panel's body scrolls.
+                    </p>
+                    <pre class="demo-code">.panel-deck {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.demo-panel {
+  flex: var(--panel-grow) 1 0%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.panel-resizer {
+  flex: 0 0 10px;
+}</pre>
+                    <p class="demo-copy">
+                        Each divider is a fixed 10px flex item. The panels share the remaining width in proportion to their <code>--panel-grow</code> values, so their widths always fill the row as the window resizes.
+                    </p>
+                </div>
+            </section>
         </div>
     </main>
     <my-footer></my-footer>
     </div>
+
+    <script type="module">
+        const deck = document.getElementById('panelDeck');
+        const panels = [...deck.querySelectorAll('.demo-panel')];
+        const resizers = [...deck.querySelectorAll('.panel-resizer')];
+        const defaultGrows = panels.map(panel => panel.style.getPropertyValue('--panel-grow') || '1');
+        const MIN_PANEL_WIDTH = 140;
+
+        function updateSizeLabels() {
+            const deckWidth = deck.getBoundingClientRect().width;
+            if (!deckWidth) return;
+
+            panels.forEach(panel => {
+                const label = panel.querySelector('.panel-size');
+                if (!label) return;
+                const width = panel.getBoundingClientRect().width;
+                label.textContent = `${Math.round(width)}px · ${(width / deckWidth * 100).toFixed(1)}%`;
+            });
+        }
+
+        function resetWidths() {
+            panels.forEach((panel, index) => {
+                panel.style.setProperty('--panel-grow', defaultGrows[index]);
+            });
+        }
+
+        function resizePair(left, right, delta) {
+            // Convert the current proportional widths to pixel-based grow values
+            // before adjusting only the two panels beside the divider.
+            const widths = panels.map(panel => panel.getBoundingClientRect().width);
+            const leftIndex = panels.indexOf(left);
+            const pairWidth = widths[leftIndex] + widths[leftIndex + 1];
+            const minWidth = Math.min(MIN_PANEL_WIDTH, pairWidth / 2);
+
+            panels.forEach((panel, index) => {
+                panel.style.setProperty('--panel-grow', widths[index]);
+            });
+
+            const nextLeft = Math.min(Math.max(widths[leftIndex] + delta, minWidth), pairWidth - minWidth);
+            left.style.setProperty('--panel-grow', nextLeft);
+            right.style.setProperty('--panel-grow', pairWidth - nextLeft);
+        }
+
+        let dragState = null;
+
+        resizers.forEach(resizer => {
+            const left = resizer.previousElementSibling;
+            const right = resizer.nextElementSibling;
+
+            resizer.addEventListener('pointerdown', event => {
+                if (event.button !== 0 || !left || !right) return;
+
+                const widths = panels.map(panel => panel.getBoundingClientRect().width);
+                const leftIndex = panels.indexOf(left);
+                const pairWidth = widths[leftIndex] + widths[leftIndex + 1];
+
+                panels.forEach((panel, index) => {
+                    panel.style.setProperty('--panel-grow', widths[index]);
+                });
+
+                dragState = {
+                    resizer,
+                    left,
+                    right,
+                    pointerId: event.pointerId,
+                    startX: event.clientX,
+                    leftWidth: widths[leftIndex],
+                    pairWidth
+                };
+
+                resizer.setPointerCapture(event.pointerId);
+                resizer.classList.add('is-dragging');
+                document.body.classList.add('is-resizing');
+                event.preventDefault();
+            });
+
+            resizer.addEventListener('pointermove', event => {
+                if (!dragState || dragState.pointerId !== event.pointerId) return;
+
+                const delta = event.clientX - dragState.startX;
+                const minWidth = Math.min(MIN_PANEL_WIDTH, dragState.pairWidth / 2);
+                const nextLeft = Math.min(
+                    Math.max(dragState.leftWidth + delta, minWidth),
+                    dragState.pairWidth - minWidth
+                );
+
+                dragState.left.style.setProperty('--panel-grow', nextLeft);
+                dragState.right.style.setProperty('--panel-grow', dragState.pairWidth - nextLeft);
+            });
+
+            function endDrag(event) {
+                if (!dragState || dragState.pointerId !== event.pointerId) return;
+                if (resizer.hasPointerCapture(event.pointerId)) {
+                    resizer.releasePointerCapture(event.pointerId);
+                }
+                resizer.classList.remove('is-dragging');
+                document.body.classList.remove('is-resizing');
+                dragState = null;
+            }
+
+            resizer.addEventListener('pointerup', endDrag);
+            resizer.addEventListener('pointercancel', endDrag);
+            resizer.addEventListener('dblclick', resetWidths);
+
+            resizer.addEventListener('keydown', event => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                if (!left || !right) return;
+                event.preventDefault();
+                resizePair(left, right, event.key === 'ArrowLeft' ? -20 : 20);
+            });
+        });
+
+        const sizeObserver = new ResizeObserver(updateSizeLabels);
+        panels.forEach(panel => sizeObserver.observe(panel));
+        updateSizeLabels();
+    </script>
 </body>
 
 </html>
