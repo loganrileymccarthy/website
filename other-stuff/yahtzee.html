@@ -207,22 +207,22 @@
             margin: 0 auto;
             width: 100%;
             table-layout: fixed;
-            font-size: clamp(0.65rem, 1.55vh, 0.82rem);
+            font-size: clamp(0.74rem, 1.75vh, 0.92rem);
             border: 1px solid #444;
         }
         .main-score-table th, .main-score-table td {
             border: 1px solid #444;
-            padding: clamp(1px, 0.35vh, 3px) 3px;
+            padding: clamp(1px, 0.4vh, 4px) 3px;
             text-align: center;
-            line-height: 1.05;
+            line-height: 1.1;
             vertical-align: middle;
         }
         .main-score-table th {
             background-color: #1e1e1e;
-            font-size: clamp(0.7rem, 1.75vh, 0.9rem);
+            font-size: clamp(0.78rem, 1.9vh, 1rem);
             white-space: nowrap;
             color: #fff;
-            padding: clamp(2px, 0.5vh, 5px) 4px;
+            padding: clamp(2px, 0.55vh, 6px) 4px;
         }
         .main-score-table th:first-child {
             width: 20%;
@@ -243,14 +243,14 @@
             gap: 1px;
         }
         .main-score-table .spin-btn {
-            width: clamp(14px, 2.1vh, 18px);
-            height: clamp(18px, 2.5vh, 24px);
+            width: clamp(15px, 2.3vh, 20px);
+            height: clamp(20px, 2.8vh, 26px);
             background-color: #3a3a3a;
             color: #ccc;
             border: 1px solid #555;
             border-radius: 3px;
             cursor: pointer;
-            font-size: clamp(10px, 1.5vh, 13px);
+            font-size: clamp(11px, 1.6vh, 14px);
             font-weight: bold;
             padding: 0;
             display: flex;
@@ -264,8 +264,8 @@
             color: white;
         }
         .main-score-table .score-input {
-            width: clamp(30px, 4.4vh, 40px);
-            height: clamp(18px, 2.5vh, 24px);
+            width: clamp(32px, 4.8vh, 44px);
+            height: clamp(20px, 2.8vh, 26px);
             text-align: center;
             font-size: inherit;
             line-height: 1;
@@ -285,13 +285,58 @@
             display: none !important;
         }
         .main-score-table .score-checkbox {
-            width: clamp(11px, 1.65vh, 15px);
-            height: clamp(11px, 1.65vh, 15px);
+            width: clamp(12px, 1.8vh, 16px);
+            height: clamp(12px, 1.8vh, 16px);
             padding: 0;
             margin: 0 1px;
             vertical-align: middle;
             cursor: pointer;
             accent-color: var(--color-3);
+        }
+        .main-score-table .score-cell-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+        .main-score-table .score-cell-inner .score-checkbox {
+            margin: 0;
+            flex: 0 0 auto;
+        }
+        .main-score-table .zero-box {
+            appearance: none;
+            -webkit-appearance: none;
+            border: 1px solid #888;
+            border-radius: 2px;
+            background-color: #1e1e1e;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .main-score-table .zero-box::before {
+            content: "✕";
+            color: #d9534f;
+            font-size: clamp(9px, 1.35vh, 12px);
+            line-height: 1;
+            transform: scale(0);
+            font-weight: 700;
+        }
+        .main-score-table .zero-box:checked {
+            border-color: #d9534f;
+            background-color: #2a1e1e;
+        }
+        .main-score-table .zero-box:checked::before {
+            transform: scale(1);
+        }
+        .main-score-table .bonus-disabled {
+            opacity: 0.35;
+            filter: grayscale(1);
+        }
+        .main-score-table .bonus-disabled input {
+            cursor: not-allowed;
         }
         .main-score-table .total-row td {
             background-color: var(--color-1);
@@ -408,14 +453,14 @@
                 gap: 5px;
             }
             .main-score-table {
-                font-size: 0.62rem;
+                font-size: 0.68rem;
             }
             .main-score-table th, .main-score-table td {
                 padding: 0 2px;
             }
             .main-score-table th {
                 padding: 1px 3px;
-                font-size: 0.68rem;
+                font-size: 0.74rem;
             }
             .main-score-table .score-input {
                 width: 28px;
@@ -431,6 +476,9 @@
                 width: 10px;
                 height: 10px;
                 margin: 0;
+            }
+            .main-score-table .score-cell-inner {
+                gap: 4px;
             }
             .game-actions .action-btn {
                 padding: 4px 10px;
@@ -468,6 +516,9 @@
                 width: 10px;
                 height: 10px;
                 margin: 0;
+            }
+            .main-score-table .score-cell-inner {
+                gap: 4px;
             }
         }
     </style>
@@ -564,10 +615,10 @@
                 { id: 'upper_total', name: 'Upper Total', isTotal: true },
                 { id: '3ok', name: '3 of a kind', section: 'lower' },
                 { id: '4ok', name: '4 of a kind', section: 'lower' },
-                { id: 'fullhouse', name: 'Full House (25)', section: 'lower', type: 'checkbox', value: 25 },
-                { id: 'smstraight', name: 'Sm. Straight (30)', section: 'lower', type: 'checkbox', value: 30 },
-                { id: 'lgstraight', name: 'Lg. Straight (40)', section: 'lower', type: 'checkbox', value: 40 },
-                { id: 'yahtzee', name: 'YAHTZEE (50)', section: 'lower', type: 'checkbox', value: 50 },
+                { id: 'fullhouse', name: 'Full House (25)', section: 'lower', type: 'checkbox', value: 25, allowZero: true },
+                { id: 'smstraight', name: 'Sm. Straight (30)', section: 'lower', type: 'checkbox', value: 30, allowZero: true },
+                { id: 'lgstraight', name: 'Lg. Straight (40)', section: 'lower', type: 'checkbox', value: 40, allowZero: true },
+                { id: 'yahtzee', name: 'YAHTZEE (50)', section: 'lower', type: 'checkbox', value: 50, allowZero: true },
                 { id: 'yahtzeebonus', name: 'YAHTZEE Bonus (100)', section: 'lower', type: 'multi-checkbox', count: 5, value: 100 },
                 { id: 'chance', name: 'Chance', section: 'lower' },
                 { id: 'lower_total', name: 'Lower Total', isTotal: true },
@@ -708,11 +759,20 @@
                         if (cat.isTotal) {
                             html += `<td id="cell_${pIdx}_${cat.id}">0</td>`;
                         } else if (cat.type === 'checkbox') {
-                            html += `<td><input type="checkbox" class="score-input score-checkbox" data-player="${pIdx}" data-category="${cat.id}" data-value="${cat.value}"></td>`;
+                            if (cat.allowZero) {
+                                html += `<td>
+                                    <span class="score-cell-inner">
+                                        <input type="checkbox" class="score-input score-checkbox score-main" data-player="${pIdx}" data-category="${cat.id}" data-value="${cat.value}" title="Score ${cat.value}">
+                                        <input type="checkbox" class="score-input score-checkbox zero-box" data-player="${pIdx}" data-category="${cat.id}" data-value="0" data-zero="true" title="X out (score 0)">
+                                    </span>
+                                </td>`;
+                            } else {
+                                html += `<td><input type="checkbox" class="score-input score-checkbox" data-player="${pIdx}" data-category="${cat.id}" data-value="${cat.value}"></td>`;
+                            }
                         } else if (cat.type === 'multi-checkbox') {
-                            html += `<td style="white-space: nowrap;">`;
+                            html += `<td id="bonus_cell_${pIdx}" style="white-space: nowrap;">`;
                             for (let i = 0; i < cat.count; i++) {
-                                html += `<input type="checkbox" class="score-input score-checkbox" data-player="${pIdx}" data-category="${cat.id}" data-value="${cat.value}">`;
+                                html += `<input type="checkbox" class="score-input score-checkbox bonus-box" data-player="${pIdx}" data-category="${cat.id}" data-value="${cat.value}">`;
                             }
                             html += `</td>`;
                         } else {
@@ -737,6 +797,29 @@
                     input.addEventListener('change', calculateTotals);
                 });
 
+                // Handle mutual exclusivity for score/x-out checkbox pairs and yahtzee bonus gating
+                document.querySelectorAll('.score-input[data-zero="true"], .score-input.score-main').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const pIdx = e.target.dataset.player;
+                        const catId = e.target.dataset.category;
+                        const isZero = e.target.dataset.zero === 'true';
+                        if (e.target.checked) {
+                            const selector = isZero
+                                ? `.score-main[data-player="${pIdx}"][data-category="${catId}"]`
+                                : `.zero-box[data-player="${pIdx}"][data-category="${catId}"]`;
+                            const other = document.querySelector(selector);
+                            if (other) other.checked = false;
+                        }
+                        if (catId === 'yahtzee') {
+                            syncYahtzeeBonusState(pIdx);
+                        }
+                        calculateTotals();
+                    });
+                });
+
+                // Initial bonus state
+                players.forEach((_, pIdx) => syncYahtzeeBonusState(pIdx));
+
                 document.querySelectorAll('.spin-btn').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const wrapper = e.target.closest('.number-input-wrapper');
@@ -754,6 +837,18 @@
                         input.value = val;
                         input.dispatchEvent(new Event('input'));
                     });
+                });
+            }
+
+            function syncYahtzeeBonusState(pIdx) {
+                const yahtzeeZero = document.querySelector(`.zero-box[data-player="${pIdx}"][data-category="yahtzee"]`);
+                const bonusCell = document.getElementById(`bonus_cell_${pIdx}`);
+                if (!bonusCell) return;
+                const isXed = !!(yahtzeeZero && yahtzeeZero.checked);
+                bonusCell.classList.toggle('bonus-disabled', isXed);
+                bonusCell.querySelectorAll('input').forEach(input => {
+                    input.disabled = isXed;
+                    if (isXed) input.checked = false;
                 });
             }
 
