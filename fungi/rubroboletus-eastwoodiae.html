@@ -6,29 +6,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
 </head>
 
 <body>
-    <script type=module src=../main.js></script>
-    <div class="wrapper-main">
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="../panel-layout.js"></script>
+    <div class="wrapper-wide panel-shell">
         <my-header></my-header>
         <main>
-            <h2 style="text-align: left;">
-                Rubroboletus eastwoodiae
-            </h2>
-            <p style="text-align: left;">
-                <a href="https://www.mykoweb.com/CAF/species/Rubroboletus_eastwoodiae.html">MykoWeb</a>
-                <br><a href="https://www.mushroomexpert.com/rubroboletus_eastwoodiae.html">MushroomExpert</a>
-                <br><a href="https://en.wikipedia.org/wiki/Rubroboletus_eastwoodiae">Wikipedia</a>
-                <br><br>
-                Rubroboletus contains the only two dangerous bolete species in the area, this species
-                and R. pulcherrimus. Suillellus amygdalinus is another species with red pores and blue
-                staining, but it loses the redness with age and has a thinner stipe. 
-            </p>
-            <div class="image-container">
-                <a href="../images/rubroboletus-eastwoodiae_01.jpg"><img src="../images/rubroboletus-eastwoodiae_01.jpg" alt="img_1"></a>
-                <a href="../images/rubroboletus-eastwoodiae_02.jpg"><img src="../images/rubroboletus-eastwoodiae_02.jpg" alt="img_2"></a>
-                <a href="../images/rubroboletus-eastwoodiae_03.jpg"><img src="../images/rubroboletus-eastwoodiae_03.jpg" alt="img_3"></a>
+            <div class="panel-deck" id="panelDeck">
+                <section class="panel" id="panelInfo" style="--panel-grow: 2;">
+                    <div class="panel-heading">
+                        <span>Rubroboletus eastwoodiae</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body text-left">
+                        <p>
+                            <a href="https://www.mykoweb.com/CAF/species/Rubroboletus_eastwoodiae.html">MykoWeb</a>
+                            <br><a href="https://www.mushroomexpert.com/rubroboletus_eastwoodiae.html">MushroomExpert</a>
+                            <br><a href="https://en.wikipedia.org/wiki/Rubroboletus_eastwoodiae">Wikipedia</a>
+                            <br><br>
+                            Rubroboletus contains the only two dangerous bolete species in the area, this species
+                            and R. pulcherrimus. Suillellus amygdalinus is another species with red pores and blue
+                            staining, but it loses the redness with age and has a thinner stipe. 
+                        </p>
+                    </div>
+                </section>
+
+                <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Info and Images panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+                <section class="panel" id="panelImages" style="--panel-grow: 3;">
+                    <div class="panel-heading">
+                        <span>Images</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="image-container">
+                            <a href="../images/rubroboletus-eastwoodiae_01.jpg"><img src="../images/rubroboletus-eastwoodiae_01.jpg" alt="img_1"></a>
+                            <a href="../images/rubroboletus-eastwoodiae_02.jpg"><img src="../images/rubroboletus-eastwoodiae_02.jpg" alt="img_2"></a>
+                            <a href="../images/rubroboletus-eastwoodiae_03.jpg"><img src="../images/rubroboletus-eastwoodiae_03.jpg" alt="img_3"></a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
         <my-footer></my-footer>

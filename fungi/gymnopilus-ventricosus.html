@@ -6,31 +6,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
 </head>
 
 <body>
-    <script type=module src=../main.js></script>
-    <div class="wrapper-main">
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="../panel-layout.js"></script>
+    <div class="wrapper-wide panel-shell">
         <my-header></my-header>
         <main>
-            <h2 style="text-align: left;">
-                Gymnopilus ventricosus
-            </h2>
-            <p style="text-align: left;">
-                <a href="https://www.mykoweb.com/CAF/species/Gymnopilus_ventricosus.html">MykoWeb</a>
-                <br><a href="https://www.mushroomexpert.com/gymnopilus_ventricosus.html">MushroomExpert</a>
-                <br><a href="https://en.wikipedia.org/wiki/Gymnopilus_ventricosus">Wikipedia</a>
-                <br><br>
-                These grow in massive clusters on stumps and can get huge in the right conditions.
-                Their texture and color pattern are distinguishing features.
-            </p>
-            <div class="image-container">
-                <a href="../images/gymnopilus-ventricosus_01.jpg"><img src="../images/gymnopilus-ventricosus_01.jpg" alt="img_1"></a>
-                <a href="../images/gymnopilus-ventricosus_02.jpg"><img src="../images/gymnopilus-ventricosus_02.jpg" alt="img_2"></a>
-                <a href="../images/gymnopilus-ventricosus_03.jpg"><img src="../images/gymnopilus-ventricosus_03.jpg" alt="img_3"></a>
-                <a href="../images/gymnopilus-ventricosus_04.jpg"><img src="../images/gymnopilus-ventricosus_04.jpg" alt="img_4"></a>
-                <a href="../images/gymnopilus-ventricosus_05.jpg"><img src="../images/gymnopilus-ventricosus_05.jpg" alt="img_5"></a>
-                <a href="../images/gymnopilus-ventricosus_06.jpg"><img src="../images/gymnopilus-ventricosus_06.jpg" alt="img_6"></a>
+            <div class="panel-deck" id="panelDeck">
+                <section class="panel" id="panelInfo" style="--panel-grow: 2;">
+                    <div class="panel-heading">
+                        <span>Gymnopilus ventricosus</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body text-left">
+                        <p>
+                            <a href="https://www.mykoweb.com/CAF/species/Gymnopilus_ventricosus.html">MykoWeb</a>
+                            <br><a href="https://www.mushroomexpert.com/gymnopilus_ventricosus.html">MushroomExpert</a>
+                            <br><a href="https://en.wikipedia.org/wiki/Gymnopilus_ventricosus">Wikipedia</a>
+                            <br><br>
+                            These grow in massive clusters on stumps and can get huge in the right conditions.
+                            Their texture and color pattern are distinguishing features.
+                        </p>
+                    </div>
+                </section>
+
+                <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Info and Images panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+                <section class="panel" id="panelImages" style="--panel-grow: 3;">
+                    <div class="panel-heading">
+                        <span>Images</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="image-container">
+                            <a href="../images/gymnopilus-ventricosus_01.jpg"><img src="../images/gymnopilus-ventricosus_01.jpg" alt="img_1"></a>
+                            <a href="../images/gymnopilus-ventricosus_02.jpg"><img src="../images/gymnopilus-ventricosus_02.jpg" alt="img_2"></a>
+                            <a href="../images/gymnopilus-ventricosus_03.jpg"><img src="../images/gymnopilus-ventricosus_03.jpg" alt="img_3"></a>
+                            <a href="../images/gymnopilus-ventricosus_04.jpg"><img src="../images/gymnopilus-ventricosus_04.jpg" alt="img_4"></a>
+                            <a href="../images/gymnopilus-ventricosus_05.jpg"><img src="../images/gymnopilus-ventricosus_05.jpg" alt="img_5"></a>
+                            <a href="../images/gymnopilus-ventricosus_06.jpg"><img src="../images/gymnopilus-ventricosus_06.jpg" alt="img_6"></a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
         <my-footer></my-footer>

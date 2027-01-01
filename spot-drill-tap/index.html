@@ -6,18 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694 Spot/Drill/Tap &#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
 
-        /* Dashboard Layout */
+        /* Calculator Cards */
+
+        .calc-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
         .calc-panel {
+            background-color: rgba(0, 0, 0, 0.2);
             border: 1px solid #444;
             border-radius: 4px;
             padding: 15px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .calc-panel h3 {
@@ -44,12 +52,14 @@
             display: flex;
             flex-direction: column;
             flex: 1;
+            min-width: 0;
         }
 
         .calc-col input,
         .calc-col select {
             padding: 8px;
             width: 100%;
+            min-width: 0;
         }
 
         .calc-readonly {
@@ -73,21 +83,36 @@
             padding-bottom: 6px;
         }
 
+        #cutting-speed-tab {
+            padding: 12px;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            #cutting-speed-tab {
+                min-height: 360px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
     <script type="module" src="../main.js"></script>
-    <div class="wrapper-wide">
+    <div class="wrapper-wide panel-shell">
     <my-header></my-header>
     <main>
-            <h2>Spot/Drill/Tap</h2>
-
-            <div class="container-horizontal">
-                <div class="container-vertical" style="flex: 1 1 30%">
+        <div class="panel-deck" id="panelDeck">
+            <section class="panel" id="panelCalculators" style="--panel-grow: 3;">
+                <div class="panel-heading">
+                    <span>Calculators</span>
+                    <span class="panel-size"></span>
+                </div>
+                <div class="panel-body">
+                    <div class="calc-stack">
 
                     <!-- Spot -->
-                    <div class="page-section calc-panel" style="flex: 1 1 21%;">
+                    <div class="calc-panel">
                         <h3>Spot</h3>
                         <div class="calc-row">
                             <div class="calc-col">
@@ -112,7 +137,7 @@
                     </div>
 
                     <!-- Drill & Tap -->
-                    <div class="page-section calc-panel" style="flex: 1 1 45%;">
+                    <div class="calc-panel">
                         <h3>Drill & Tap</h3>
                         <div class="calc-col">
                             <select id="tap-select">
@@ -150,7 +175,7 @@
                     </div>
 
                     <!-- Speeds -->
-                    <div class="page-section calc-panel" style="flex: 1 1 9%;">
+                    <div class="calc-panel">
                         <div class="calc-row">
                             <div class="calc-col">
                                 <input type="number" id="tap-sfm" placeholder="SFM">
@@ -163,7 +188,7 @@
                     </div>
 
                     <!-- Feeds -->
-                    <div class="page-section calc-panel" style="flex: 1 1 16%;">
+                    <div class="calc-panel">
                         <div class="calc-row">
                             <div class="calc-col">
                                 <input type="text" id="feed-pitch" placeholder="Pitch">
@@ -178,7 +203,7 @@
                     </div>
                     
                     <!-- Converter -->
-                    <div class="page-section calc-panel" style="flex: 1 1 9%;">
+                    <div class="calc-panel">
                         <div class="calc-row">
                             <div class="calc-col">
                                 <input type="number" id="inch-input" placeholder="in">
@@ -189,10 +214,20 @@
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Tables -->
-                <div class="container-vertical" style="flex: 1 1 70%">
+                    </div>
+                </div>
+            </section>
+
+            <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Calculators and Tables panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+            <!-- Tables -->
+            <section class="panel" id="panelTables" style="--panel-grow: 7;">
+                <div class="panel-heading">
+                    <span>Tables</span>
+                    <span class="panel-size"></span>
+                </div>
+                <div class="panel-body panel-body--table">
                     <div class="tab-container">
                         <div class="tab-buttons">
                             <button class="tab-btn active" data-target="metric-threads-tab">Metric Threads</button>
@@ -288,12 +323,13 @@
                             </div>
                         </div>
 
-                        <div id="cutting-speed-tab" class="tab-content" style="height: 60vh;">
+                        <div id="cutting-speed-tab" class="tab-content">
                             <canvas id="sfmChart"></canvas>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
+        </div>
     </main>
     <my-footer></my-footer>
     </div>
@@ -572,6 +608,10 @@
                 btn.classList.add('active');
                 const targetId = btn.getAttribute('data-target');
                 document.getElementById(targetId).classList.add('active');
+
+                if (targetId === 'cutting-speed-tab' && window.sfmChartInstance) {
+                    window.sfmChartInstance.resize();
+                }
             });
         });
 
@@ -684,6 +724,124 @@
 
         // Initialize chart after a short delay or when the tab is clicked to ensure canvas is ready
         setTimeout(initChart, 100);
+
+        // Panel Deck Resizer Logic
+        const deck = document.getElementById('panelDeck');
+        const panels = [...deck.querySelectorAll('.panel')];
+        const resizers = [...deck.querySelectorAll('.panel-resizer')];
+        const defaultGrows = panels.map(panel => panel.style.getPropertyValue('--panel-grow') || '1');
+        const MIN_PANEL_WIDTH = 140;
+
+        function updateSizeLabels() {
+            const deckWidth = deck.getBoundingClientRect().width;
+            if (!deckWidth) return;
+
+            panels.forEach(panel => {
+                const label = panel.querySelector('.panel-size');
+                if (!label) return;
+                const width = panel.getBoundingClientRect().width;
+                label.textContent = `${Math.round(width)}px · ${(width / deckWidth * 100).toFixed(1)}%`;
+            });
+        }
+
+        function resetWidths() {
+            panels.forEach((panel, index) => {
+                panel.style.setProperty('--panel-grow', defaultGrows[index]);
+            });
+        }
+
+        function resizePair(left, right, delta) {
+            const widths = panels.map(panel => panel.getBoundingClientRect().width);
+            const leftIndex = panels.indexOf(left);
+            const pairWidth = widths[leftIndex] + widths[leftIndex + 1];
+            const minWidth = Math.min(MIN_PANEL_WIDTH, pairWidth / 2);
+
+            panels.forEach((panel, index) => {
+                panel.style.setProperty('--panel-grow', widths[index]);
+            });
+
+            const nextLeft = Math.min(Math.max(widths[leftIndex] + delta, minWidth), pairWidth - minWidth);
+            left.style.setProperty('--panel-grow', nextLeft);
+            right.style.setProperty('--panel-grow', pairWidth - nextLeft);
+        }
+
+        let dragState = null;
+
+        resizers.forEach(resizer => {
+            const left = resizer.previousElementSibling;
+            const right = resizer.nextElementSibling;
+
+            resizer.addEventListener('pointerdown', event => {
+                if (event.button !== 0 || !left || !right) return;
+
+                const widths = panels.map(panel => panel.getBoundingClientRect().width);
+                const leftIndex = panels.indexOf(left);
+                const pairWidth = widths[leftIndex] + widths[leftIndex + 1];
+
+                panels.forEach((panel, index) => {
+                    panel.style.setProperty('--panel-grow', widths[index]);
+                });
+
+                dragState = {
+                    resizer,
+                    left,
+                    right,
+                    pointerId: event.pointerId,
+                    startX: event.clientX,
+                    leftWidth: widths[leftIndex],
+                    pairWidth
+                };
+
+                resizer.setPointerCapture(event.pointerId);
+                resizer.classList.add('is-dragging');
+                document.body.classList.add('is-resizing');
+                event.preventDefault();
+            });
+
+            resizer.addEventListener('pointermove', event => {
+                if (!dragState || dragState.pointerId !== event.pointerId) return;
+
+                const delta = event.clientX - dragState.startX;
+                const minWidth = Math.min(MIN_PANEL_WIDTH, dragState.pairWidth / 2);
+                const nextLeft = Math.min(
+                    Math.max(dragState.leftWidth + delta, minWidth),
+                    dragState.pairWidth - minWidth
+                );
+
+                dragState.left.style.setProperty('--panel-grow', nextLeft);
+                dragState.right.style.setProperty('--panel-grow', dragState.pairWidth - nextLeft);
+            });
+
+            function endDrag(event) {
+                if (!dragState || dragState.pointerId !== event.pointerId) return;
+                if (resizer.hasPointerCapture(event.pointerId)) {
+                    resizer.releasePointerCapture(event.pointerId);
+                }
+                resizer.classList.remove('is-dragging');
+                document.body.classList.remove('is-resizing');
+                dragState = null;
+            }
+
+            resizer.addEventListener('pointerup', endDrag);
+            resizer.addEventListener('pointercancel', endDrag);
+            resizer.addEventListener('dblclick', resetWidths);
+
+            resizer.addEventListener('keydown', event => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                if (!left || !right) return;
+                event.preventDefault();
+                resizePair(left, right, event.key === 'ArrowLeft' ? -20 : 20);
+            });
+        });
+
+        const sizeObserver = new ResizeObserver(() => {
+            updateSizeLabels();
+            if (window.sfmChartInstance && document.getElementById('cutting-speed-tab').classList.contains('active')) {
+                window.sfmChartInstance.resize();
+            }
+        });
+        panels.forEach(panel => sizeObserver.observe(panel));
+        updateSizeLabels();
     </script>
 </body>
 

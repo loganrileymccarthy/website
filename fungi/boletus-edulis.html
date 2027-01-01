@@ -6,39 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
 </head>
 
 <body>
-    <script type=module src=../main.js></script>
-    <div class="wrapper-main">
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="../panel-layout.js"></script>
+    <div class="wrapper-wide panel-shell">
         <my-header></my-header>
         <main>
-            <h2 style="text-align: left;">
-                Boletus edulis
-            </h2>
-            <p style="text-align: left;">
-                <a href="https://mykoweb.com/CAF/species/Boletus_edulis.html">MykoWeb</a>
-                <br><a href="https://www.mushroomexpert.com/boletus_edulis.html">MushroomExpert</a>
-                <br><a href="https://en.wikipedia.org/wiki/Boletus_edulis">Wikipedia</a>
-                <br><br>
-                This mushroom is similar to 
-                <a href="../fungi/boletus-regineus.html">Boletus regineus</a>,
-                and it can be quite difficult to tell the two apart. I'm currently treating any
-                that I find with oak as B. regineus, and any with pine as B. edulis. 
-                <br><br>
-                This is the prized king bolete, also known as porcini. It is one of several
-                boletus species that grow in the coastal forests, but the only one I have seen.
-                It is associated mainly with Bishop pine and Monterey pine. I find it to be
-                an excellent addition to gravy or pasta sauce.
-            </p>
-            <div class="image-container">
-            <a href="../images/boletus-edulis_01.jpg"><img src="../images/boletus-edulis_01.jpg" alt="img_1"></a>
-            <a href="../images/boletus-edulis_02.jpg"><img src="../images/boletus-edulis_02.jpg" alt="img_2"></a>
-            <a href="../images/boletus-edulis_03.jpg"><img src="../images/boletus-edulis_03.jpg" alt="img_3"></a>
-            <a href="../images/boletus-edulis_04.jpg"><img src="../images/boletus-edulis_04.jpg" alt="img_4"></a>
-            <a href="../images/boletus-edulis_05.jpg"><img src="../images/boletus-edulis_05.jpg" alt="img_5"></a>
-            <a href="../images/boletus-edulis_06.jpg"><img src="../images/boletus-edulis_06.jpg" alt="img_6"></a>
-            <a href="../images/boletus-edulis_07.jpg"><img src="../images/boletus-edulis_07.jpg" alt="img_7"></a>
+            <div class="panel-deck" id="panelDeck">
+                <section class="panel" id="panelInfo" style="--panel-grow: 2;">
+                    <div class="panel-heading">
+                        <span>Boletus edulis</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body text-left">
+                        <p>
+                            <a href="https://mykoweb.com/CAF/species/Boletus_edulis.html">MykoWeb</a>
+                            <br><a href="https://www.mushroomexpert.com/boletus_edulis.html">MushroomExpert</a>
+                            <br><a href="https://en.wikipedia.org/wiki/Boletus_edulis">Wikipedia</a>
+                            <br><br>
+                            This mushroom is similar to 
+                            <a href="../fungi/boletus-regineus.html">Boletus regineus</a>,
+                            and it can be quite difficult to tell the two apart. I'm currently treating any
+                            that I find with oak as B. regineus, and any with pine as B. edulis. 
+                            <br><br>
+                            This is the prized king bolete, also known as porcini. It is one of several
+                            boletus species that grow in the coastal forests, but the only one I have seen.
+                            It is associated mainly with Bishop pine and Monterey pine. I find it to be
+                            an excellent addition to gravy or pasta sauce.
+                        </p>
+                    </div>
+                </section>
+
+                <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Info and Images panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+                <section class="panel" id="panelImages" style="--panel-grow: 3;">
+                    <div class="panel-heading">
+                        <span>Images</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="image-container">
+                            <a href="../images/boletus-edulis_01.jpg"><img src="../images/boletus-edulis_01.jpg" alt="img_1"></a>
+                            <a href="../images/boletus-edulis_02.jpg"><img src="../images/boletus-edulis_02.jpg" alt="img_2"></a>
+                            <a href="../images/boletus-edulis_03.jpg"><img src="../images/boletus-edulis_03.jpg" alt="img_3"></a>
+                            <a href="../images/boletus-edulis_04.jpg"><img src="../images/boletus-edulis_04.jpg" alt="img_4"></a>
+                            <a href="../images/boletus-edulis_05.jpg"><img src="../images/boletus-edulis_05.jpg" alt="img_5"></a>
+                            <a href="../images/boletus-edulis_06.jpg"><img src="../images/boletus-edulis_06.jpg" alt="img_6"></a>
+                            <a href="../images/boletus-edulis_07.jpg"><img src="../images/boletus-edulis_07.jpg" alt="img_7"></a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
         <my-footer></my-footer>

@@ -6,48 +6,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
 </head>
 
 <body>
-    <script type=module src=../main.js></script>
-    <div class="wrapper-main">
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="../panel-layout.js"></script>
+    <div class="wrapper-wide panel-shell">
         <my-header></my-header>
         <main>
-            <h2 style="text-align: left;">
-                Cantharellus formosus
-            </h2>
-            <p style="text-align: left;">
-                <a href="https://mykoweb.com/CAF/species/Cantharellus_formosus.html">MykoWeb</a>
-                <br><a href="https://www.mushroomexpert.com/cantharellus_formosus.html">MushroomExpert</a>
-                <br><a href="https://en.wikipedia.org/wiki/Cantharellus_formosus">Wikipedia</a>
-                <br><br>
-                I was confused at first when I only found chanterelles with conifers, after having read
-                that the "california golden chanterelle" was known to grow with oaks around here. Soon
-                enough I learned that this "pacific golden chanterelle," is another species, the other being
-                <a href="http://mykoweb.com/CAF/species/Cantharellus_californicus.html">C. californicus.</a>
-                I find that the most distinguishing feature of chanterelles is the way the false gills
-                separate from the rest of the mushroom. Sections will rub off with a pass of the thumb, in
-                large chunks, compared to true gills which will break apart individually.
-            </p>
-            <div class="image-container">
-                <a href="../images/cantharellus-formosus_01.jpg"><img src="../images/cantharellus-formosus_01.jpg" alt="img_1"></a>
-                <a href="../images/cantharellus-formosus_02.jpg"><img src="../images/cantharellus-formosus_02.jpg" alt="img_2"></a>
-                <a href="../images/cantharellus-formosus_03.jpg"><img src="../images/cantharellus-formosus_03.jpg" alt="img_3"></a>
-                <a href="../images/cantharellus-formosus_04.jpg"><img src="../images/cantharellus-formosus_04.jpg" alt="img_4"></a>
-            </div>
-            <p style="text-align: left;">
-                See gill details below:
-                <br>
-                1. Longitudinal ridges with "ribs" between
-                <br>
-                2. Wavy cap margin, getting crazier with age
-                <br>
-                3. Gradual blend with stipe, NOT abrupt
-            </p>
-            <div class="image-container-horizontal">
-                <a href="../images/cantharellus-formosus_zoom_01.jpg"><img src="../images/cantharellus-formosus_zoom_01.jpg" alt="img_4"></a>
-                <a href="../images/cantharellus-formosus_zoom_02.jpg"><img src="../images/cantharellus-formosus_zoom_02.jpg" alt="img_5"></a>
-                <a href="../images/cantharellus-formosus_zoom_03.jpg"><img src="../images/cantharellus-formosus_zoom_03.jpg" alt="img_6"></a>
+            <div class="panel-deck" id="panelDeck">
+                <section class="panel" id="panelInfo" style="--panel-grow: 2;">
+                    <div class="panel-heading">
+                        <span>Cantharellus formosus</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body text-left">
+                        <p>
+                            <a href="https://mykoweb.com/CAF/species/Cantharellus_formosus.html">MykoWeb</a>
+                            <br><a href="https://www.mushroomexpert.com/cantharellus_formosus.html">MushroomExpert</a>
+                            <br><a href="https://en.wikipedia.org/wiki/Cantharellus_formosus">Wikipedia</a>
+                            <br><br>
+                            I was confused at first when I only found chanterelles with conifers, after having read
+                            that the "california golden chanterelle" was known to grow with oaks around here. Soon
+                            enough I learned that this "pacific golden chanterelle," is another species, the other being
+                            <a href="http://mykoweb.com/CAF/species/Cantharellus_californicus.html">C. californicus.</a>
+                            I find that the most distinguishing feature of chanterelles is the way the false gills
+                            separate from the rest of the mushroom. Sections will rub off with a pass of the thumb, in
+                            large chunks, compared to true gills which will break apart individually.
+                        </p>
+
+                        <p>
+                            See gill details below:
+                            <br>
+                            1. Longitudinal ridges with "ribs" between
+                            <br>
+                            2. Wavy cap margin, getting crazier with age
+                            <br>
+                            3. Gradual blend with stipe, NOT abrupt
+                        </p>
+                    </div>
+                </section>
+
+                <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Info and Images panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+                <section class="panel" id="panelImages" style="--panel-grow: 3;">
+                    <div class="panel-heading">
+                        <span>Images</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="image-container">
+                            <a href="../images/cantharellus-formosus_01.jpg"><img src="../images/cantharellus-formosus_01.jpg" alt="img_1"></a>
+                            <a href="../images/cantharellus-formosus_02.jpg"><img src="../images/cantharellus-formosus_02.jpg" alt="img_2"></a>
+                            <a href="../images/cantharellus-formosus_03.jpg"><img src="../images/cantharellus-formosus_03.jpg" alt="img_3"></a>
+                            <a href="../images/cantharellus-formosus_04.jpg"><img src="../images/cantharellus-formosus_04.jpg" alt="img_4"></a>
+                            <a href="../images/cantharellus-formosus_zoom_01.jpg"><img src="../images/cantharellus-formosus_zoom_01.jpg" alt="img_4"></a>
+                            <a href="../images/cantharellus-formosus_zoom_02.jpg"><img src="../images/cantharellus-formosus_zoom_02.jpg" alt="img_5"></a>
+                            <a href="../images/cantharellus-formosus_zoom_03.jpg"><img src="../images/cantharellus-formosus_zoom_03.jpg" alt="img_6"></a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
         <my-footer></my-footer>

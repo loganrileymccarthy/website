@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Panel Deck Layout
+   Full-viewport shell with flexible, resizable horizontal panels.
+   Load after css/styles.css.
+   ========================================================================== */
+
+/* Full-height page shell: header + flexible main + footer */
+.wrapper-wide.panel-shell,
+.panel-shell {
+    width: 100%;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-shell > my-header {
+    display: block;
+    flex: 0 0 var(--header-height);
+    min-height: 0;
+}
+
+.panel-shell > my-footer {
+    display: block;
+    flex: 0 0 var(--footer-height);
+    min-height: 0;
+}
+
+/* main gets the remaining height; min-height: 0 lets children shrink */
+.panel-shell > main {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+}
+
+/* Horizontal row that fills main's width and height */
+.panel-deck {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Each panel shares the leftover width using its --panel-grow value */
+.panel {
+    display: flex;
+    flex-direction: column;
+    flex: var(--panel-grow, 1) 1 0%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-main);
+}
+
+.panel-heading {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.panel-size {
+    color: transparent /*var(--text-muted)*/;
+    font-size: 0.75rem;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+.panel-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px;
+}
+
+.panel-body--table {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.panel-body--table .table-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+}
+
+.panel-body--table .tab-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    gap: 0;
+    overflow: hidden;
+}
+
+.panel-body--table .tab-buttons {
+    flex: 0 0 auto;
+    padding: 6px 6px 0;
+    background-color: var(--bg-dark);
+    gap: 4px;
+}
+
+.panel-body--table .tab-buttons button {
+    width: auto;
+    flex: 1 1 auto;
+    white-space: nowrap;
+}
+
+.panel-body--table .tab-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+/* Fixed-width handles between panels; drag them to resize neighbors */
+.panel-resizer {
+    position: relative;
+    flex: 0 0 10px;
+    min-width: 10px;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+}
+
+.panel-resizer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    border-radius: 1px;
+    background-color: var(--border-color);
+    transition: width 0.15s ease, background-color 0.15s ease;
+}
+
+.panel-resizer:hover::before,
+.panel-resizer:focus-visible::before,
+.panel-resizer.is-dragging::before {
+    width: 4px;
+    background-color: var(--color-3);
+}
+
+body.is-resizing,
+body.is-resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+/* Stack panels cleanly on narrow screens */
+@media (max-width: 768px) {
+    .wrapper-wide.panel-shell,
+    .panel-shell {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .panel-shell > main {
+        flex: 1 0 auto;
+        overflow: visible;
+    }
+
+    .panel-deck {
+        flex-direction: column;
+        gap: 10px;
+        overflow: visible;
+    }
+
+    .panel {
+        flex: none;
+    }
+
+    .panel-body--table .table-container {
+        max-height: 60vh;
+    }
+
+    .panel-resizer {
+        display: none;
+    }
+}

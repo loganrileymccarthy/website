@@ -6,34 +6,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
 </head>
 
 <body>
-    <script type=module src=../main.js></script>
-    <div class="wrapper-main">
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="../panel-layout.js"></script>
+    <div class="wrapper-wide panel-shell">
         <my-header></my-header>
         <main>
-            <h2 style="text-align: left;">
-                Amanita phalloides
-            </h2>
-            <p style="text-align: left;">
-                <a href="https://mykoweb.com/CAF/species/Amanita_phalloides.html">MykoWeb</a>
-                <br><a href="https://www.mushroomexpert.com/amanita_phalloides.html">MushroomExpert</a>
-                <br><a href="https://en.wikipedia.org/wiki/Amanita_phalloides">Wikipedia</a>
-                <br><br>
-                It might look like a typical mushroom to the untrained eye, but this is indeed
-                the most poisonous mushroom in the world. Its toxicity leads many foragers to avoid
-                the genus altogether, for a single cap is enough to kill a full-grown human.
-                Fortunately, it has all the hallmarks of an amanita species (white gills, vulva,
-                partial and universal veil remnants), so it would be simple to distinguish from
-                desirable mushrooms outside the genus Amanita.
-            </p>
-            <div class="image-container">
-            <a href="../images/amanita-phalloides_01.jpg"><img src="../images/amanita-phalloides_01.jpg" alt="img_1"></a>
-            <a href="../images/amanita-phalloides_02.jpg"><img src="../images/amanita-phalloides_02.jpg" alt="img_2"></a>
-            <a href="../images/amanita-phalloides_03.jpg"><img src="../images/amanita-phalloides_03.jpg" alt="img_3"></a>
-            <a href="../images/amanita-phalloides_04.jpg"><img src="../images/amanita-phalloides_04.jpg" alt="img_4"></a>
-            <a href="../images/amanita-phalloides_05.jpg"><img src="../images/amanita-phalloides_05.jpg" alt="img_5"></a>
+            <div class="panel-deck" id="panelDeck">
+                <section class="panel" id="panelInfo" style="--panel-grow: 2;">
+                    <div class="panel-heading">
+                        <span>Amanita phalloides</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body text-left">
+                        <p>
+                            <a href="https://mykoweb.com/CAF/species/Amanita_phalloides.html">MykoWeb</a>
+                            <br><a href="https://www.mushroomexpert.com/amanita_phalloides.html">MushroomExpert</a>
+                            <br><a href="https://en.wikipedia.org/wiki/Amanita_phalloides">Wikipedia</a>
+                            <br><br>
+                            It might look like a typical mushroom to the untrained eye, but this is indeed
+                            the most poisonous mushroom in the world. Its toxicity leads many foragers to avoid
+                            the genus altogether, for a single cap is enough to kill a full-grown human.
+                            Fortunately, it has all the hallmarks of an amanita species (white gills, vulva,
+                            partial and universal veil remnants), so it would be simple to distinguish from
+                            desirable mushrooms outside the genus Amanita.
+                        </p>
+                    </div>
+                </section>
+
+                <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Info and Images panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+                <section class="panel" id="panelImages" style="--panel-grow: 3;">
+                    <div class="panel-heading">
+                        <span>Images</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="image-container">
+                            <a href="../images/amanita-phalloides_01.jpg"><img src="../images/amanita-phalloides_01.jpg" alt="img_1"></a>
+                            <a href="../images/amanita-phalloides_02.jpg"><img src="../images/amanita-phalloides_02.jpg" alt="img_2"></a>
+                            <a href="../images/amanita-phalloides_03.jpg"><img src="../images/amanita-phalloides_03.jpg" alt="img_3"></a>
+                            <a href="../images/amanita-phalloides_04.jpg"><img src="../images/amanita-phalloides_04.jpg" alt="img_4"></a>
+                            <a href="../images/amanita-phalloides_05.jpg"><img src="../images/amanita-phalloides_05.jpg" alt="img_5"></a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
         <my-footer></my-footer>

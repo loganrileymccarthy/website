@@ -6,13 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     </script>
     <style>
+        .pdf-viewer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
         canvas {
-            border: 1px solid #000;
+            border: 1px solid var(--border-color);
             max-width: 100%;
         }
 
@@ -20,13 +28,13 @@
             font-family: 'Courier New', monospace;
             text-align: left;
             margin-bottom: 5px;
-            border-bottom: 1px solid #555;
+            border-bottom: 1px solid var(--border-color);
         }
 
         .page-header {
             font-family: 'Courier New', monospace;
             font-weight: bold;
-            color: darkgrey;
+            color: var(--text-muted);
             text-align: left;
             margin-bottom: 5px;
         }
@@ -34,13 +42,14 @@
         .tap-list {
             margin-top: 10px;
             padding: 10px;
-            background-color: #333;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
             border-radius: 5px;
         }
 
         .tap-list h4 {
             margin: 0 0 5px 0;
-            color: darkgrey;
+            color: var(--text-muted);
             font-size: 0.9em;
         }
 
@@ -53,24 +62,24 @@
 
         .tap-list li {
             font-size: 0.9em;
-            color: darkgrey;
+            color: var(--text-muted);
         }
     </style>
 </head>
 
 <body>
-    <script type=module src=../main.js></script>
-    <div class="wrapper-wide">
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="../panel-layout.js"></script>
+    <div class="wrapper-wide panel-shell">
+        <my-header></my-header>
         <main>
-            
-            <h1>
-                PDF Reader
-                <br>
-            </h1>
-
-            <div class="container-horizontal" style="min-height: 90vh; max-height: 90vh;">
-                <div class="container-vertical">
-                    <div class="page-section flex-fill">
+            <div class="panel-deck" id="panelDeck">
+                <section class="panel" id="panelPdf" style="--panel-grow: 3;">
+                    <div class="panel-heading">
+                        <span>PDF Reader</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body pdf-viewer">
                         <input type="file" id="fileInput" accept=".pdf" />
                         <canvas id="pdf-render"></canvas>
                         <div class="form-group">
@@ -79,14 +88,20 @@
                             <button id="nextPage">Next</button>
                         </div>
                     </div>
-                </div>
-                <div class="container-vertical">
-                    <div class="page-section flex-fill" id="text-output">
+                </section>
+
+                <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize PDF Viewer and Extracted Text panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+                <section class="panel" id="panelText" style="--panel-grow: 2;">
+                    <div class="panel-heading">
+                        <span>Extracted Text</span>
+                        <span class="panel-size"></span>
+                    </div>
+                    <div class="panel-body text-left" id="text-output">
                         <p>Upload a PDF to see extracted text here.</p>
                     </div>
-                </div>
+                </section>
             </div>
-
         </main>
         <my-footer></my-footer>
     </div>

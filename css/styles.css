@@ -7,6 +7,7 @@
 	 
 :root {
     /* Color Palette */
+    /* Old palette
     --bg-dark: #0f1115;
     --bg-panel: #2e1135;
     
@@ -29,10 +30,40 @@
     --border-highlight: #4a5463;
 
     --drop-active: rgba(92, 107, 192, 0.15);
+    */
+
+    /* Gruvbox Dark Palette */
+    --bg-dark: #1d2021;        /* bg0_hard */
+    --bg-panel: #32302f;       /* bg0_soft */
+
+    --color-1: #fe8019;        /* orange */
+    /*--color-1: #8f3f71;        /* purple (dark) */
+    --color-2: #d3869b;        /* purple (bright) */
+    --color-3: #b8bb26;         /* green */
+    --color-4: #fabd2f;        /* yellow */
+
+    --bg-panel-hover: #3c3836; /* bg1 */
+    --primary: #fabd2f;        /* yellow */
+    --primary-hover: #fe8019;  /* orange */
+    --accent: #8ec07c;        /* aqua / green */
+    --danger: #fb4934;         /* red */
+    --danger-hover: #ff665c;   /* lightened red */
+
+    --text-main: #ebdbb2;      /* fg1 */
+    --text-muted: #a89984;     /* fg4 */
+
+    --border-color: #504945;   /* bg2 */
+    --border-highlight: #665c54; /* bg3 */
+
+    --drop-active: rgba(131, 165, 152, 0.15); /* blue @ 15% */
 
     /* Typography */
     /*--font-family: 'Outfit', sans-serif;*/
     --font-family: "Agave Nerd Font Mono", monospace;
+
+    /* Layout */
+    --header-height: 92px;
+    --footer-height: 50px;
 
     /* Effects */
     --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.2);
@@ -57,7 +88,7 @@ html {
 
 body {
   min-height: 100%;
-  background-color: black;
+  background-color: var(--bg-dark);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center top;
@@ -69,15 +100,15 @@ body {
 header {
   margin: 0;
   padding: 0;
-  height: 80px;
+  height: var(--header-height);
   background-color: rgba(0,0,0,0.6);
 }
 
 main {
   margin: 0;
   padding: 0;
-  height: calc(100vh - 130px);
-  max-height: calc(100vh - 130px);
+  height: calc(100vh - var(--header-height) - var(--footer-height));
+  max-height: calc(100vh - var(--header-height) - var(--footer-height));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -86,27 +117,27 @@ main {
 footer {
   margin: 0;
   padding: 0;
-  height: 50px;
+  height: var(--footer-height);
 }
 
 /*TEXT STYLES*/
 h1 {
   font-weight: bold;
   font-size: 24px;
-  color: white;
+  color: var(--text-main);
 }
 
 h2 {
   font-weight: normal;
   font-size: 20px;
-  color: white;
+  color: var(--text-main);
   margin-bottom: 20px;
 }
 
 p {
   font-weight: normal;
   font-size: 18px;
-  color: white;
+  color: var(--text-main);
 }
 
 a {
@@ -123,7 +154,7 @@ a:hover {
 label {
   display: block;
   margin-bottom: 8px;
-  color: white;
+  color: var(--text-main);
   font-weight: 600;
   font-size: 14px;
 }
@@ -132,10 +163,10 @@ textarea {
   height: 100%;
   width: 100%;
   padding: 10px;
-  border: 1px solid #444;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background-color: #2a2a2a;
-  color: white;
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
   font-size: 14px;
   resize: vertical;
   text-wrap: nowrap;
@@ -150,10 +181,10 @@ textarea:focus {
 input[type="number"] {
   width: 70px;
   padding: 5px;
-  border: 1px solid #444;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background-color: #2a2a2a;
-  color: white;
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
   font-size: 14px;
   transition: border-color 0.3s;
 }
@@ -172,10 +203,10 @@ input::-webkit-inner-spin-button {
 input[type="text"] {
   width: 100%;
   padding: 5px;
-  border: 1px solid #444;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background-color: #2a2a2a;
-  color: white;
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
   font-size: 14px;
   transition: border-color 0.3s;
 }
@@ -192,46 +223,106 @@ input[type="checkbox"] {
   accent-color: var(--color-3);
 }
 
+select,
+::picker(select) {
+  appearance: base-select;
+}
 select {
   padding: 5px;
-  border: 1px solid #444;
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background-color: #2a2a2a;
-  color: white;
   font-size: 14px;
   transition: border-color 0.3s;
 }
-
 select:focus {
   outline: none;
   border-color: var(--color-4);
   pointer-events: none;
 }
+/* Style the dropdown container */
+::picker(select) {
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+/* Style individual options */
+option {
+  padding: 8px 12px;
+}
+option:hover {
+  background: var(--color-1);
+  color: var(--bg-dark);
+}
+option:checked {
+  background: var(--color-4);
+  color: var(--bg-dark);
+}
+/* Style the dropdown arrow icon */
+select::picker-icon {
+  /* color: */
+}
 
 button {
-  background-color: #a1a1a1;
+  background: var(--border-highlight);
+  color: var(--text-main);
   border-style: none;
   border-radius: 4px;
   padding: 10px 20px;
   cursor: pointer;
 }
-
 button:hover {
-  background-color: white;
-  color: black;
+  background: var(--text-muted);
+  color: var(--bg-dark);
   /*text-decoration: red wavy underline;*/
 }
-
 button:active {
   background: var(--color-4);
+  color: var(--bg-dark);
+}
+
+.button-action {
+  background: var(--color-3);
+  color: var(--bg-dark);
+}
+.button-action:hover {
+  background: var(--accent);
+  color: var(--bg-dark);
 }
 
 .button-secondary {
-  background: #666;
+  background: var(--border-highlight);
+  color: var(--text-main);
+}
+.button-secondary:hover {
+  background: var(--text-muted);
+  color: var(--bg-dark);
+}
+
+.button-spin {
+  width: clamp(15px, 2.3vh, 20px);
+  height: clamp(20px, 2.8vh, 26px);
+  background: var(--bg-panel-hover);
+  border: 1px solid var(--border-highlight);
+  border-radius: 3px;
+  font-size: clamp(11px, 1.6vh, 14px);
+  font-weight: bold;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.button-spin:hover {
+  background-color: var(--border-highlight);
+  color: var(--text-main);
 }
 
 ::placeholder {
-  color: LightGrey;
+  color: var(--text-muted);
 }
 
 /*TABLE STYLES*/
@@ -244,20 +335,20 @@ table {
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-  border: 1px solid #444;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   border-collapse: collapse;
   font-size: 14px;
-  color: white;
+  color: var(--text-main);
 }
 table th,
 table td {
   padding: 8px;
   text-align: left;
-  background-color: #444;
+  background-color: var(--border-color);
 }
 table td {
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid var(--bg-dark);
 }
 /* First row sticks to the very top */
 .sticky-row-1 th {
@@ -265,6 +356,7 @@ table td {
   top: 0;
   height: 40px; /* Explicit height */
   z-index: 3;
+  color: var(--bg-dark);
   background-color: var(--color-1);
 }
 /* Second row sticks exactly below the first row's height */
@@ -272,7 +364,81 @@ table td {
   position: sticky;
   top: 40px; /* Equal to the height of row 1 */
   z-index: 2;
+  color: var(--bg-dark);
   background-color: var(--color-1);
+}
+.table-compact {
+  font-size: 0.85rem;
+}
+.table-compact th,
+.table-compact td {
+  padding: 4px 6px;
+}
+.table-total-row td {
+  background-color: var(--color-1);
+  color: var(--bg-dark);
+  font-weight: bold;
+}
+
+/*CARD LISTS*/
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.card-list .card {
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+.card-list .card:hover {
+  background-color: var(--border-color);
+  border-color: var(--border-highlight);
+}
+.card-list .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.card-list .card-title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+.card-list .card-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.card-list .card-summary {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+.card-list .card-details {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-highlight);
+  font-size: 0.85rem;
+}
+.card-list .card.expanded .card-details {
+  display: block;
+}
+.card-list .card-details .card-hint {
+  margin: 5px 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+.card-list .card-details table {
+  font-size: 0.8rem;
 }
 
 /*IMAGE STYLES*/
@@ -287,13 +453,16 @@ img {
   transition: box-shadow 0.3s ease-in-out;
 
   &:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-sm);
   }
 }
 
 /*CUSTOM CLASSES*/
 .hidden {
     display: none !important;
+}
+.text-left {
+    text-align: left;
 }
 
 /* Use one of these wrappers */
@@ -350,7 +519,7 @@ img {
   max-height: 75vh;
   overflow: auto; /*Scrolls the page-section before the container*/  
   background-color: var(--bg-panel);
-  border: 1px solid #444;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
 }
 
@@ -372,13 +541,13 @@ img {
   justify-content: space-between;
   width: 100%;
   overflow: auto;
-  border-bottom: 1px solid #444;
+  border-bottom: 1px solid var(--border-color);
   gap: 2px;
 }
 .tab-buttons button {
-  background-color: #2a2a2a;
-  color: white;
-  border: 1px solid #444;
+  background-color: var(--bg-panel-hover);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
   border-bottom: none;
   padding: 5px 5px;
   cursor: pointer;
@@ -387,13 +556,13 @@ img {
   width: 100%;
 }
 .tab-buttons button.active {
-  background-color: #444;
+  background-color: var(--border-color);
   font-weight: bold;
   color: var(--color-4);
 }
 .tab-buttons button:hover:not(.active) {
-  background-color: white;
-  color: black;
+  background-color: var(--text-main);
+  color: var(--bg-dark);
 }
 .tab-content {
   display: none;
@@ -404,7 +573,7 @@ img {
   height: 100%;
   overflow: auto; /*Scrolls before the container*/  
   background-color: var(--bg-panel);
-  border: 1px solid #444;
+  border: 1px solid var(--border-color);
   border-radius: 4px;
 }
 .tab-content.active {
@@ -437,7 +606,7 @@ img {
 }
 
 .homeButton { /*LRM button at top of header*/
-  color: white;
+  color: var(--text-main);
   text-decoration: none;
 }
 .homeButton:hover {
@@ -456,13 +625,13 @@ img {
 }
 .text-btn:hover {
   background: none;
-  color: white;
+  color: var(--text-main);
 }
 
 .code-editor { /* Textarea for editing */
   flex: 1;
-  background: #0d0f12;
-  color: #aeb6e0;
+  background: var(--bg-dark);
+  color: var(--text-main);
   /*font-family: 'Consolas', 'Monaco', monospace;*/
   font-size: 14px;
   line-height: 1.5;
@@ -530,7 +699,7 @@ input:checked+.slider {
 }
 input:checked+.slider:before {
     transform: translateX(20px);
-    background-color: white;
+    background-color: var(--text-main);
 }
 .slider.round {
     border-radius: 24px;
@@ -542,7 +711,7 @@ input:checked+.slider:before {
 /* Drag-and-drop file upload screen */
 .drop-zone {
     background-color: var(--bg-panel);
-    border: 1px solid #444;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     flex: 1;
     width: 100%;
@@ -798,52 +967,3 @@ input:checked+.slider:before {
     }
 }
 
-
-/***************************************/
-/*             LIGHT MODE              */
-/***************************************/
-body.light-mode {
-  background-color: lightslategray;
-  color: black;
-}
-
-.light-mode h1,
-.light-mode h2,
-.light-mode p,
-.light-mode label,
-.light-mode table {
-  color: black;
-}
-
-.light-mode a {
-    color: blue;
-}
-
-.light-mode a:hover {
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-.light-mode .homeButton {
-    color: black;
-}
-
-.light-mode textarea,
-.light-mode input[type="text"],
-.light-mode input[type="number"],
-.light-mode select,
-.light-mode option {
-    background-color: antiquewhite;
-    color: black;
-    border: 1px solid #ccc;
-}
-
-.light-mode table th,
-.light-mode table td {
-    border: 1px solid #ccc;
-    color: black;
-}
-
-.light-mode ::placeholder {
-    color: gray;
-}

@@ -6,150 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>&#x2694LRM&#x2694</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/panel-layout.css">
     <style>
 
-        
-        header {
-            text-align: center;
-        }
-
-        .main-layout {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .left-panel {
-            flex: 1;
-            min-width: 300px;
-            max-width: 800px;
-            background-color: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            max-height: 80vh;
-            overflow-y: auto;
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE/Edge */
-        }
-
-        .left-panel::-webkit-scrollbar {
-            display: none;
-        }
-
-        .right-panel {
-            flex: 1;
-            min-width: 300px;
-            max-width: 400px;
-            background-color: #1e1e1e;
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 20px;
-            max-height: 80vh;
-            overflow-y: auto;
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE/Edge */
-        }
-
-        .right-panel::-webkit-scrollbar {
-            display: none;
-        }
-
-        .right-panel h2 {
-            text-align: center;
-            margin-top: 0;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-            color: #ddd;
-        }
-
-        .history-card {
-            background-color: #2a2a2a;
-            color: #eee;
-            padding: 5px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 1px solid #444;
-            transition: background-color 0.1s;
-        }
-
-        .history-card:hover {
-            background-color: #333;
-        }
-
-        .history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-        }
-
-        .history-header h3 {
-            margin: 0;
-            font-size: 1.1rem;
-            color: #fff;
-        }
-
-        .history-header span {
-            font-size: 0.8rem;
-            color: #aaa;
-        }
-
-        .history-summary {
-            font-size: 0.9rem;
-            color: #bbb;
-        }
-
-        .history-details {
-            display: none;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed #555;
-            font-size: 0.85rem;
-        }
-
-        .history-details table {
-            width: 100%;
-            font-size: 0.8rem;
-            color: #eee;
-        }
-        
-        .history-details th, .history-details td {
-            padding: 2px 4px;
+        .yahtzee-main-panel {
         }
 
         .setup-section {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
             align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            min-height: 0;
+            overflow: auto;
             text-align: center;
         }
-        
+ 
         .setup-section input {
             width: 150px;
         }
-        
-
 
         .game-id-container {
             margin-bottom: 15px;
             padding: 10px;
-            background-color: #2a2a2a;
-            border: 1px solid #444;
+            background-color: var(--bg-panel-hover);
+            border: 1px solid var(--border-color);
             border-radius: 5px;
         }
-        
+ 
         .game-id-container input {
             width: 200px;
             text-align: center;
             font-weight: bold;
             letter-spacing: 1px;
-            background-color: #1e1e1e;
+            background-color: var(--bg-dark);
         }
 
         #playerInputs {
@@ -159,37 +51,25 @@
             gap: 10px;
         }
 
-        .container-horizontal > .container-vertical {
-            flex: 2 1 0;
-            min-width: 0;
-        }
-
-        .container-horizontal > .page-section {
-            flex: 1 1 300px;
-            min-width: 260px;
-            max-width: 420px;
-        }
-
         .game-section {
             display: none;
+            flex: 1 1 auto;
             flex-direction: column;
             align-items: center;
             margin-bottom: 0;
             width: 100%;
-            height: 100%;
-            max-height: 100%;
             min-height: 0;
             overflow: hidden;
         }
 
         .table-wrapper {
             display: flex;
+            flex: 1 1 auto;
             flex-direction: column;
             gap: 8px;
             padding: 10px 12px;
             overflow: hidden;
             width: 100%;
-            height: 100%;
             min-height: 0;
         }
 
@@ -200,28 +80,20 @@
             overflow: auto;
         }
 
+        /* Score sheet layout and controls; colors and borders come from the standard table styles */
         .main-score-table {
-            border-collapse: collapse;
-            background-color: #2a2a2a;
-            color: #eee;
-            margin: 0 auto;
-            width: 100%;
             table-layout: fixed;
             font-size: clamp(0.74rem, 1.75vh, 0.92rem);
-            border: 1px solid #444;
         }
         .main-score-table th, .main-score-table td {
-            border: 1px solid #444;
             padding: clamp(1px, 0.4vh, 4px) 3px;
             text-align: center;
             line-height: 1.1;
             vertical-align: middle;
         }
         .main-score-table th {
-            background-color: #1e1e1e;
             font-size: clamp(0.78rem, 1.9vh, 1rem);
             white-space: nowrap;
-            color: #fff;
             padding: clamp(2px, 0.55vh, 6px) 4px;
         }
         .main-score-table th:first-child {
@@ -230,7 +102,6 @@
         .main-score-table .category-name {
             text-align: left;
             font-weight: bold;
-            background-color: #222;
             white-space: nowrap;
             padding-left: 6px;
             overflow: hidden;
@@ -242,27 +113,6 @@
             justify-content: center;
             gap: 1px;
         }
-        .main-score-table .spin-btn {
-            width: clamp(15px, 2.3vh, 20px);
-            height: clamp(20px, 2.8vh, 26px);
-            background-color: #3a3a3a;
-            color: #ccc;
-            border: 1px solid #555;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: clamp(11px, 1.6vh, 14px);
-            font-weight: bold;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 auto;
-            line-height: 1;
-        }
-        .main-score-table .spin-btn:hover {
-            background-color: #555;
-            color: white;
-        }
         .main-score-table .score-input {
             width: clamp(32px, 4.8vh, 44px);
             height: clamp(20px, 2.8vh, 26px);
@@ -270,11 +120,6 @@
             font-size: inherit;
             line-height: 1;
             padding: 0 2px;
-            border: 1px solid #555;
-            border-radius: 3px;
-            background-color: #1e1e1e;
-            color: white;
-            box-sizing: border-box;
             -moz-appearance: textfield !important;
         }
 
@@ -291,7 +136,6 @@
             margin: 0 1px;
             vertical-align: middle;
             cursor: pointer;
-            accent-color: var(--color-3);
         }
         .main-score-table .score-cell-inner {
             display: inline-flex;
@@ -308,25 +152,24 @@
         .main-score-table .zero-box {
             appearance: none;
             -webkit-appearance: none;
-            border: 1px solid #888;
+            border: 1px solid var(--text-muted);
             border-radius: 2px;
-            background-color: #1e1e1e;
+            background-color: var(--bg-dark);
             display: inline-grid;
             place-content: center;
             cursor: pointer;
-            box-sizing: border-box;
         }
         .main-score-table .zero-box::before {
             content: "✕";
-            color: #d9534f;
+            color: var(--danger);
             font-size: clamp(9px, 1.35vh, 12px);
             line-height: 1;
             transform: scale(0);
             font-weight: 700;
         }
         .main-score-table .zero-box:checked {
-            border-color: #d9534f;
-            background-color: #2a1e1e;
+            border-color: var(--danger);
+            background-color: var(--bg-panel-hover);
         }
         .main-score-table .zero-box:checked::before {
             transform: scale(1);
@@ -338,38 +181,23 @@
         .main-score-table .bonus-disabled input {
             cursor: not-allowed;
         }
-        .main-score-table .total-row td {
-            background-color: var(--color-1);
-            font-weight: bold;
-        }
-        
-        .action-btn {
+        .button-action {
             margin-top: 20px;
-            padding: 10px 20px;
             font-size: 1.2rem;
-            cursor: pointer;
-            background-color: var(--color-3);
-            color: black;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
         }
         
-        .action-btn:hover {
-            background-color: var(--color-3);
-            color: white;
-        }
 
-        .secondary-btn {
-            background-color: #666;
+        .button-secondary {
+            background-color: var(--border-highlight);
+            color: var(--text-main);
             margin-top: 0;
             padding: 8px 15px;
             font-size: 1rem;
         }
-        .secondary-btn:hover {
-            background-color: #777;
+        .button-secondary:hover {
+            background-color: var(--text-muted);
+            color: var(--bg-dark);
         }
-        
         .game-header {
             display: flex;
             justify-content: space-between;
@@ -402,23 +230,23 @@
             max-width: 45vw;
             font-size: clamp(1rem, 2.2vh, 1.3rem);
             font-weight: bold;
-            background: #2a2a2a;
-            border: 1px solid #444;
-            color: white;
+            background: var(--bg-panel-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
             padding: 3px 6px;
             border-radius: 4px;
         }
 
         .game-date-edit input {
             font-size: clamp(0.7rem, 1.8vh, 0.85rem);
-            background: #2a2a2a;
-            border: 1px solid #444;
-            color: white;
+            background: var(--bg-panel-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
             padding: 3px 6px;
             border-radius: 4px;
         }
 
-        .game-actions .action-btn {
+        .game-actions .button-action {
             margin-top: 0;
             padding: 6px 12px;
             font-size: 0.95rem;
@@ -436,8 +264,8 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 1000;
-            background-color: #4CAF50;
-            color: white;
+            background-color: var(--accent);
+            color: var(--bg-dark);
             padding: 10px 20px;
             margin: 0;
             border-radius: 5px;
@@ -467,7 +295,7 @@
                 height: 16px;
                 padding: 0 1px;
             }
-            .main-score-table .spin-btn {
+            .main-score-table .button-spin {
                 width: 13px;
                 height: 16px;
                 font-size: 10px;
@@ -480,7 +308,7 @@
             .main-score-table .score-cell-inner {
                 gap: 4px;
             }
-            .game-actions .action-btn {
+            .game-actions .button-action {
                 padding: 4px 10px;
                 font-size: 0.85rem;
             }
@@ -509,7 +337,7 @@
             .main-score-table .score-input {
                 width: 25px;
             }
-            .main-score-table .spin-btn {
+            .main-score-table .button-spin {
                 width: 12px;
             }
             .main-score-table .score-checkbox {
@@ -526,61 +354,78 @@
 
 <body>
     <script type="module" src="../main.js"></script>
+    <div class="wrapper-wide panel-shell">
     <my-header></my-header>
     <main>
-        <div class="container-horizontal">
-            <div class="container-vertical">
-                <div class="page-section setup-section" id="setupSection">
-                    <div class="game-id-container">
-                        <label for="gameIdInput">Game ID:</label>
-                        <input type="text" id="gameIdInput" placeholder="e.g. Game-123">
-                        <p style="font-size: 0.8rem; margin: 5px 0;">Use an existing ID to overwrite</p>
-                    </div>
-                    <p>Enter player names (leave blank for unused slots, up to 8):</p>
-                    <div id="playerInputs">
-                        <input type="text" placeholder="Player 1" id="p1">
-                        <input type="text" placeholder="Player 2" id="p2">
-                        <input type="text" placeholder="Player 3" id="p3">
-                        <input type="text" placeholder="Player 4" id="p4">
-                        <input type="text" placeholder="Player 5" id="p5">
-                        <input type="text" placeholder="Player 6" id="p6">
-                        <input type="text" placeholder="Player 7" id="p7">
-                        <input type="text" placeholder="Player 8" id="p8">
-                    </div>
-                    <button class="action-btn" id="startGameBtn">Start Game</button>
+        <div class="panel-deck" id="panelDeck">
+            <section class="panel" id="panelScorecard" style="--panel-grow: 3;">
+                <div class="panel-heading">
+                    <span>Scorecard</span>
+                    <span class="panel-size"></span>
                 </div>
-
-                <div class="page-section game-section" id="gameSection">
-                    <div class="table-wrapper">
-                        <div class="game-header">
-                            <div class="game-meta">
-                                <div class="game-title-edit">
-                                    <input type="text" id="activeGameIdDisplay" title="Edit Game ID">
-                                </div>
-                                <div class="game-date-edit">
-                                    <input type="datetime-local" id="gameDateInput" title="Edit Game Date">
-                                </div>
-                            </div>
-                            <div class="game-actions">
-                                <button class="action-btn" id="saveGameBtn">Save Game</button>
-                                <button class="action-btn secondary-btn" id="returnSetupBtn">Return to Setup</button>
-                            </div>
+                <div class="panel-body yahtzee-main-panel">
+                    <div class="setup-section" id="setupSection">
+                        <div class="game-id-container">
+                            <label for="gameIdInput">Game ID:</label>
+                            <input type="text" id="gameIdInput" placeholder="e.g. Game-123">
+                            <p style="font-size: 0.8rem; margin: 5px 0;">Use an existing ID to overwrite</p>
                         </div>
-                        <div id="tableContainer"></div>
-                        <div class="alert" id="saveAlert">Game Saved Successfully!</div>
+                        <p>Enter player names (leave blank for unused slots, up to 8):</p>
+                        <div id="playerInputs">
+                            <input type="text" placeholder="Player 1" id="p1">
+                            <input type="text" placeholder="Player 2" id="p2">
+                            <input type="text" placeholder="Player 3" id="p3">
+                            <input type="text" placeholder="Player 4" id="p4">
+                            <input type="text" placeholder="Player 5" id="p5">
+                            <input type="text" placeholder="Player 6" id="p6">
+                            <input type="text" placeholder="Player 7" id="p7">
+                            <input type="text" placeholder="Player 8" id="p8">
+                        </div>
+                        <button class="button-action" id="startGameBtn">Start Game</button>
+                    </div>
+
+                    <div class="game-section" id="gameSection">
+                        <div class="table-wrapper">
+                            <div class="game-header">
+                                <div class="game-meta">
+                                    <div class="game-title-edit">
+                                        <input type="text" id="activeGameIdDisplay" title="Edit Game ID">
+                                    </div>
+                                    <div class="game-date-edit">
+                                        <input type="datetime-local" id="gameDateInput" title="Edit Game Date">
+                                    </div>
+                                </div>
+                                <div class="game-actions">
+                                    <button class="button-action" id="saveGameBtn">Save Game</button>
+                                    <button class="button-secondary" id="returnSetupBtn">Return to Setup</button>
+                                </div>
+                            </div>
+                            <div id="tableContainer"></div>
+                            <div class="alert" id="saveAlert">Game Saved Successfully!</div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="page-section">
-                <h2>Game History</h2>
-                <div id="historyContainer">
-                    <p style="text-align:center;">Loading history...</p>
+            <div class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Scorecard and Game History panels" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+            <section class="panel" id="panelHistory" style="--panel-grow: 2;">
+                <div class="panel-heading">
+                    <span>Game History</span>
+                    <span class="panel-size"></span>
                 </div>
-            </div>
+                <div class="panel-body">
+                    <div class="card-list" id="historyContainer">
+                        <p style="text-align:center;">Loading history...</p>
+                    </div>
+                </div>
+            </section>
         </div>
+    </main>
+    <my-footer></my-footer>
+    </div>
 
-        <script type="module">
+    <script type="module">
             import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
             import { getFirestore, collection, doc, setDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 
@@ -652,17 +497,17 @@
                         const playerSummaries = (game.players || []).map(p => `${p.name}: ${p.scores.grand_total || 0}`).join(' | ');
 
                         const card = document.createElement('div');
-                        card.className = 'history-card';
+                        card.className = 'card';
                         
-                        let detailsHtml = `<table><thead><tr><th>Category</th>`;
+                        let detailsHtml = `<table class="table-compact"><thead><tr><th>Category</th>`;
                         game.players.forEach(p => detailsHtml += `<th>${p.name}</th>`);
                         detailsHtml += `</tr></thead><tbody>`;
                         
                         categories.forEach(cat => {
                             const isTotal = cat.isTotal;
                             const label = isTotal ? `<strong>${cat.name}</strong>` : cat.name;
-                            const bgStyle = isTotal ? ' style="background-color: #222;"' : '';
-                            detailsHtml += `<tr${bgStyle}><td>${label}</td>`;
+                            const rowClass = isTotal ? ' class="table-total-row"' : '';
+                            detailsHtml += `<tr${rowClass}><td>${label}</td>`;
                             game.players.forEach(p => {
                                 detailsHtml += `<td>${p.scores[cat.id] !== undefined ? p.scores[cat.id] : ''}</td>`;
                             });
@@ -671,20 +516,19 @@
                         detailsHtml += `</tbody></table>`;
 
                         card.innerHTML = `
-                            <div class="history-header">
-                                <h3>${game.id}</h3>
-                                <span>${dateStr}</span>
+                            <div class="card-header">
+                                <h3 class="card-title">${game.id}</h3>
+                                <span class="card-meta">${dateStr}</span>
                             </div>
-                            <div class="history-summary">${playerSummaries}</div>
-                            <div class="history-details">
+                            <div class="card-summary">${playerSummaries}</div>
+                            <div class="card-details">
                                 ${detailsHtml}
-                                <p style="text-align:center; margin: 5px 0 0 0; font-size: 0.8rem; color: #666;">(Click again to collapse)</p>
+                                <p class="card-hint">(Click again to collapse)</p>
                             </div>
                         `;
 
                         card.addEventListener('click', () => {
-                            const details = card.querySelector('.history-details');
-                            details.style.display = details.style.display === 'block' ? 'none' : 'block';
+                            card.classList.toggle('expanded');
                         });
 
                         historyContainer.appendChild(card);
@@ -692,7 +536,7 @@
 
                 } catch(e) {
                     console.error("Error fetching history: ", e);
-                    historyContainer.innerHTML = '<p style="text-align:center; color: #ffcccc;">Error loading history.</p>';
+                    historyContainer.innerHTML = '<p style="text-align:center; color: var(--danger);">Error loading history.</p>';
                 }
             }
 
@@ -751,8 +595,8 @@
                 html += '</tr></thead><tbody>';
 
                 categories.forEach(cat => {
-                    const rowClass = cat.isTotal ? 'total-row' : '';
-                    html += `<tr class="${rowClass}">`;
+                    const rowClass = cat.isTotal ? ' class="table-total-row"' : '';
+                    html += `<tr${rowClass}>`;
                     html += `<td class="category-name">${cat.name}</td>`;
                     
                     players.forEach((p, pIdx) => {
@@ -779,8 +623,8 @@
                             const stepAttr = cat.step ? `step="${cat.step}"` : 'step="1"';
                             html += `<td>
                                 <div class="number-input-wrapper">
-                                    <button type="button" class="spin-btn spin-down">-</button>
-                                    <button type="button" class="spin-btn spin-up">+</button>
+                                    <button type="button" class="button-spin spin-down">-</button>
+                                    <button type="button" class="button-spin spin-up">+</button>
                                     <input type="number" min="0" ${stepAttr} class="score-input" data-player="${pIdx}" data-category="${cat.id}">
                                 </div>
                             </td>`;
@@ -820,7 +664,7 @@
                 // Initial bonus state
                 players.forEach((_, pIdx) => syncYahtzeeBonusState(pIdx));
 
-                document.querySelectorAll('.spin-btn').forEach(btn => {
+                document.querySelectorAll('.button-spin').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const wrapper = e.target.closest('.number-input-wrapper');
                         const input = wrapper.querySelector('.score-input');
@@ -947,8 +791,119 @@
                     saveBtn.innerText = 'Save Game';
                 }
             });
+
+            // Panel Deck Resizer Logic
+            const deck = document.getElementById('panelDeck');
+            const panels = [...deck.querySelectorAll('.panel')];
+            const resizers = [...deck.querySelectorAll('.panel-resizer')];
+            const defaultGrows = panels.map(panel => panel.style.getPropertyValue('--panel-grow') || '1');
+            const MIN_PANEL_WIDTH = 140;
+
+            function updateSizeLabels() {
+                const deckWidth = deck.getBoundingClientRect().width;
+                if (!deckWidth) return;
+
+                panels.forEach(panel => {
+                    const label = panel.querySelector('.panel-size');
+                    if (!label) return;
+                    const width = panel.getBoundingClientRect().width;
+                    label.textContent = `${Math.round(width)}px · ${(width / deckWidth * 100).toFixed(1)}%`;
+                });
+            }
+
+            function resetWidths() {
+                panels.forEach((panel, index) => {
+                    panel.style.setProperty('--panel-grow', defaultGrows[index]);
+                });
+            }
+
+            function resizePair(left, right, delta) {
+                const widths = panels.map(panel => panel.getBoundingClientRect().width);
+                const leftIndex = panels.indexOf(left);
+                const pairWidth = widths[leftIndex] + widths[leftIndex + 1];
+                const minWidth = Math.min(MIN_PANEL_WIDTH, pairWidth / 2);
+
+                panels.forEach((panel, index) => {
+                    panel.style.setProperty('--panel-grow', widths[index]);
+                });
+
+                const nextLeft = Math.min(Math.max(widths[leftIndex] + delta, minWidth), pairWidth - minWidth);
+                left.style.setProperty('--panel-grow', nextLeft);
+                right.style.setProperty('--panel-grow', pairWidth - nextLeft);
+            }
+
+            let dragState = null;
+
+            resizers.forEach(resizer => {
+                const left = resizer.previousElementSibling;
+                const right = resizer.nextElementSibling;
+
+                resizer.addEventListener('pointerdown', event => {
+                    if (event.button !== 0 || !left || !right) return;
+
+                    const widths = panels.map(panel => panel.getBoundingClientRect().width);
+                    const leftIndex = panels.indexOf(left);
+                    const pairWidth = widths[leftIndex] + widths[leftIndex + 1];
+
+                    panels.forEach((panel, index) => {
+                        panel.style.setProperty('--panel-grow', widths[index]);
+                    });
+
+                    dragState = {
+                        resizer,
+                        left,
+                        right,
+                        pointerId: event.pointerId,
+                        startX: event.clientX,
+                        leftWidth: widths[leftIndex],
+                        pairWidth
+                    };
+
+                    resizer.setPointerCapture(event.pointerId);
+                    resizer.classList.add('is-dragging');
+                    document.body.classList.add('is-resizing');
+                    event.preventDefault();
+                });
+
+                resizer.addEventListener('pointermove', event => {
+                    if (!dragState || dragState.pointerId !== event.pointerId) return;
+
+                    const delta = event.clientX - dragState.startX;
+                    const minWidth = Math.min(MIN_PANEL_WIDTH, dragState.pairWidth / 2);
+                    const nextLeft = Math.min(
+                        Math.max(dragState.leftWidth + delta, minWidth),
+                        dragState.pairWidth - minWidth
+                    );
+
+                    dragState.left.style.setProperty('--panel-grow', nextLeft);
+                    dragState.right.style.setProperty('--panel-grow', dragState.pairWidth - nextLeft);
+                });
+
+                function endDrag(event) {
+                    if (!dragState || dragState.pointerId !== event.pointerId) return;
+                    if (resizer.hasPointerCapture(event.pointerId)) {
+                        resizer.releasePointerCapture(event.pointerId);
+                    }
+                    resizer.classList.remove('is-dragging');
+                    document.body.classList.remove('is-resizing');
+                    dragState = null;
+                }
+
+                resizer.addEventListener('pointerup', endDrag);
+                resizer.addEventListener('pointercancel', endDrag);
+                resizer.addEventListener('dblclick', resetWidths);
+
+                resizer.addEventListener('keydown', event => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                    if (!left || !right) return;
+                    event.preventDefault();
+                    resizePair(left, right, event.key === 'ArrowLeft' ? -20 : 20);
+                });
+            });
+
+            const sizeObserver = new ResizeObserver(updateSizeLabels);
+            panels.forEach(panel => sizeObserver.observe(panel));
+            updateSizeLabels();
         </script>
-    </main>
-    <my-footer></my-footer>
 </body>
 </html>
